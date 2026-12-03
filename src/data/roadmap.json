@@ -1,0 +1,499 @@
+{
+  "meta": {
+    "version": "1.0",
+    "last_sync": "2026-01-15T10:30:00Z",
+    "git_branch": "main"
+  },
+  "holdings": [
+    {
+      "id": "h1",
+      "name": "ГК «Альфа-Групп»",
+      "short_name": "Альфа",
+      "description": "Розничная сеть, 12 магазинов в ЦФО",
+      "color": "#3b82f6"
+    },
+    {
+      "id": "h2",
+      "name": "Холдинг «ТехноПром»",
+      "short_name": "ТехноПром",
+      "description": "Производство и логистика",
+      "color": "#10b981"
+    },
+    {
+      "id": "h3",
+      "name": "ООО «МедиаПлюс»",
+      "short_name": "МедиаПлюс",
+      "description": "Медиа-холдинг, единый актив",
+      "color": "#8b5cf6"
+    }
+  ],
+  "assets": [
+    {
+      "id": "a1",
+      "name": "ООО «Альфа-Ритейл»",
+      "holding_id": "h1",
+      "inn": "7701234567",
+      "location": "Москва, ул. Ленина 15"
+    },
+    {
+      "id": "a2",
+      "name": "ООО «Альфа-Логистика»",
+      "holding_id": "h1",
+      "inn": "7701234568",
+      "location": "Москва, складской комплекс «Южный»"
+    },
+    {
+      "id": "a3",
+      "name": "АО «ТехноПром»",
+      "holding_id": "h2",
+      "inn": "7709876543",
+      "location": "Нижний Новгород, промзона"
+    },
+    {
+      "id": "a4",
+      "name": "ООО «ТехноПром-Транс»",
+      "holding_id": "h2",
+      "inn": "7709876544",
+      "location": "Нижний Новгород"
+    },
+    {
+      "id": "a5",
+      "name": "ООО «МедиаПлюс»",
+      "holding_id": "h3",
+      "inn": "7705551234",
+      "location": "Москва, Тверская 22"
+    }
+  ],
+  "clients": [
+    {
+      "id": "c1",
+      "name": "Альфа-Ритейл",
+      "asset_id": "a1",
+      "holding_id": "h1",
+      "priority": "high",
+      "sla": "24/7",
+      "contract": "Аутсорсинг ИТ №2024-015",
+      "description": "Розничная сеть, 12 магазинов. 1С:УНФ, онлайн-кассы, терминалы эквайринга",
+      "domain_ids": ["d1", "d2"],
+      "service_ids": ["s1", "s2", "s3", "s5", "s7"],
+      "connection_ids": ["cn1", "cn2"],
+      "tags": ["retail", "1c", "critical"]
+    },
+    {
+      "id": "c2",
+      "name": "Альфа-Логистика",
+      "asset_id": "a2",
+      "holding_id": "h1",
+      "priority": "medium",
+      "sla": "8/5",
+      "contract": "Аутсорсинг ИТ №2024-016",
+      "description": "Складской комплекс, WMS, терминалы сбора данных",
+      "domain_ids": ["d3"],
+      "service_ids": ["s1", "s4", "s6"],
+      "connection_ids": ["cn3"],
+      "tags": ["warehouse", "wms"]
+    },
+    {
+      "id": "c3",
+      "name": "ТехноПром (АО)",
+      "asset_id": "a3",
+      "holding_id": "h2",
+      "priority": "high",
+      "sla": "24/7",
+      "contract": "ИТ-аутсорсинг №ТП-2023",
+      "description": "Производственное предприятие. ERP, АСУ ТП, видеонаблюдение",
+      "domain_ids": ["d4", "d5"],
+      "service_ids": ["s2", "s3", "s4", "s5", "s8"],
+      "connection_ids": ["cn4", "cn5"],
+      "tags": ["manufacturing", "erp", "critical"]
+    },
+    {
+      "id": "c4",
+      "name": "ТехноПром-Транс",
+      "asset_id": "a4",
+      "holding_id": "h2",
+      "priority": "low",
+      "sla": "8/5",
+      "contract": "ИТ-аутсорсинг №ТП-2023 (доп. соглашение)",
+      "description": "Транспортное подразделение. GPS-мониторинг, логистика",
+      "domain_ids": ["d6"],
+      "service_ids": ["s2", "s6"],
+      "connection_ids": ["cn6"],
+      "tags": ["transport", "gps"]
+    },
+    {
+      "id": "c5",
+      "name": "МедиаПлюс",
+      "asset_id": "a5",
+      "holding_id": "h3",
+      "priority": "medium",
+      "sla": "8/5",
+      "contract": "ИТ-обслуживание №МП-2025",
+      "description": "Медиа-группа. CMS, видеомонтаж, стриминг",
+      "domain_ids": ["d7", "d8"],
+      "service_ids": ["s3", "s5", "s7", "s9"],
+      "connection_ids": ["cn7"],
+      "tags": ["media", "streaming"]
+    }
+  ],
+  "domains": [
+    {
+      "id": "d1",
+      "name": "alfa-retail.ru",
+      "type": "primary",
+      "registrar": "REG.RU",
+      "client_ids": ["c1"],
+      "dns_hosted": true,
+      "notes": "Основной домен розничной сети"
+    },
+    {
+      "id": "d2",
+      "name": "alfa-retail.local",
+      "type": "internal",
+      "registrar": null,
+      "client_ids": ["c1"],
+      "dns_hosted": false,
+      "notes": "Внутренний AD-домен"
+    },
+    {
+      "id": "d3",
+      "name": "alfa-log.ru",
+      "type": "primary",
+      "registrar": "REG.RU",
+      "client_ids": ["c2"],
+      "dns_hosted": true,
+      "notes": "Домен логистического подразделения"
+    },
+    {
+      "id": "d4",
+      "name": "technoprom.ru",
+      "type": "primary",
+      "registrar": "RU-CENTER",
+      "client_ids": ["c3"],
+      "dns_hosted": true,
+      "notes": "Основной домен завода"
+    },
+    {
+      "id": "d5",
+      "name": "technoprom.local",
+      "type": "internal",
+      "registrar": null,
+      "client_ids": ["c3"],
+      "dns_hosted": false,
+      "notes": "Внутренний AD-домен завода"
+    },
+    {
+      "id": "d6",
+      "name": "tp-trans.ru",
+      "type": "primary",
+      "registrar": "REG.RU",
+      "client_ids": ["c4"],
+      "dns_hosted": true,
+      "notes": "Домен транспортного подразделения"
+    },
+    {
+      "id": "d7",
+      "name": "mediaplus.ru",
+      "type": "primary",
+      "registrar": "REG.RU",
+      "client_ids": ["c5"],
+      "dns_hosted": true,
+      "notes": "Основной домен медиа-группы"
+    },
+    {
+      "id": "d8",
+      "name": "mp-stream.ru",
+      "type": "service",
+      "registrar": "REG.RU",
+      "client_ids": ["c5"],
+      "dns_hosted": true,
+      "notes": "Технический домен стримингового сервиса"
+    }
+  ],
+  "services": [
+    {
+      "id": "s1",
+      "name": "VMware vSphere",
+      "type": "virtualization",
+      "version": "7.0 U3",
+      "description": "Кластер виртуализации, 3 хоста ESXi, vCenter",
+      "client_ids": ["c1"],
+      "domain_ids": ["d2"],
+      "shared": true,
+      "shared_with": ["c2"],
+      "confluence_url": "https://confluence.company.ru/pages/vmware-alfa",
+      "bitpass_folder": "Альфа-Ритейл/Виртуализация",
+      "status": "operational"
+    },
+    {
+      "id": "s2",
+      "name": "Microsoft Hyper-V",
+      "type": "virtualization",
+      "version": "Windows Server 2022",
+      "description": "Hyper-V кластер, 2 хоста, Failover Cluster",
+      "client_ids": ["c3"],
+      "domain_ids": ["d5"],
+      "shared": true,
+      "shared_with": ["c4"],
+      "confluence_url": "https://confluence.company.ru/pages/hyperv-technoprom",
+      "bitpass_folder": "ТехноПром/Виртуализация",
+      "status": "operational"
+    },
+    {
+      "id": "s3",
+      "name": "Veeam Backup & Replication",
+      "type": "backup",
+      "version": "12.1",
+      "description": "Резервное копирование всех ВМ, репликация в DR-сайт",
+      "client_ids": ["c1", "c3"],
+      "domain_ids": ["d2", "d5"],
+      "shared": false,
+      "confluence_url": "https://confluence.company.ru/pages/veeam",
+      "bitpass_folder": "Общее/Veeam",
+      "status": "operational"
+    },
+    {
+      "id": "s4",
+      "name": "Nakivo Backup",
+      "type": "backup",
+      "version": "10.9",
+      "description": "Дополнительный бэкап для WMS и складских систем",
+      "client_ids": ["c2", "c3"],
+      "domain_ids": ["d3", "d5"],
+      "shared": false,
+      "confluence_url": "https://confluence.company.ru/pages/nakivo",
+      "bitpass_folder": "Общее/Nakivo",
+      "status": "warning"
+    },
+    {
+      "id": "s5",
+      "name": "Microsoft 365 (Exchange Online)",
+      "type": "email",
+      "version": "Business Premium",
+      "description": "Корпоративная почта, 45 ящиков",
+      "client_ids": ["c1", "c5"],
+      "domain_ids": ["d1", "d7"],
+      "shared": false,
+      "confluence_url": "https://confluence.company.ru/pages/m365",
+      "bitpass_folder": "Общее/Microsoft 365",
+      "status": "operational"
+    },
+    {
+      "id": "s6",
+      "name": "Zimbra Collaboration",
+      "type": "email",
+      "version": "9.0",
+      "description": "On-premise почтовый сервер для производства",
+      "client_ids": ["c3", "c4"],
+      "domain_ids": ["d4", "d6"],
+      "shared": false,
+      "confluence_url": "https://confluence.company.ru/pages/zimbra",
+      "bitpass_folder": "ТехноПром/Почта",
+      "status": "operational"
+    },
+    {
+      "id": "s7",
+      "name": "SpamSentry (почтовый шлюз)",
+      "type": "email_gateway",
+      "version": "5.2",
+      "description": "Антиспам-шлюз для входящей почты",
+      "client_ids": ["c1", "c5"],
+      "domain_ids": ["d1", "d7"],
+      "shared": false,
+      "confluence_url": "https://confluence.company.ru/pages/spamsentry",
+      "bitpass_folder": "Общее/Почтовые шлюзы",
+      "status": "operational"
+    },
+    {
+      "id": "s8",
+      "name": "Kerio Control (UTM)",
+      "type": "gateway",
+      "version": "9.4",
+      "description": "Межсетевой экран и шлюз для завода",
+      "client_ids": ["c3"],
+      "domain_ids": ["d4"],
+      "shared": false,
+      "confluence_url": "https://confluence.company.ru/pages/kerio-tp",
+      "bitpass_folder": "ТехноПром/Сеть",
+      "status": "operational"
+    },
+    {
+      "id": "s9",
+      "name": "NGINX Plus (балансировщик)",
+      "type": "load_balancer",
+      "version": "R30",
+      "description": "Балансировка нагрузки для стримингового сервиса",
+      "client_ids": ["c5"],
+      "domain_ids": ["d8"],
+      "shared": false,
+      "confluence_url": "https://confluence.company.ru/pages/nginx-mp",
+      "bitpass_folder": "МедиаПлюс/Сеть",
+      "status": "operational"
+    }
+  ],
+  "connections": [
+    {
+      "id": "cn1",
+      "name": "VPN (SSTP) — Офис Альфа-Ритейл",
+      "type": "vpn",
+      "protocol": "SSTP",
+      "gateway": "vpn.alfa-retail.ru",
+      "port": 443,
+      "client_id": "c1",
+      "bitpass_entry": "Альфа-Ритейл/VPN/Office SSTP",
+      "notes": "Основной VPN для удалённого доступа"
+    },
+    {
+      "id": "cn2",
+      "name": "RDP — Терминальный сервер",
+      "type": "rdp",
+      "protocol": "RDP",
+      "gateway": "rdp.alfa-retail.local",
+      "port": 3389,
+      "client_id": "c1",
+      "bitpass_entry": "Альфа-Ритейл/RDP/Terminal Server",
+      "notes": "Через VPN. Внутренний адрес"
+    },
+    {
+      "id": "cn3",
+      "name": "VPN (WireGuard) — Склад",
+      "type": "vpn",
+      "protocol": "WireGuard",
+      "gateway": "wg.alfa-log.ru",
+      "port": 51820,
+      "client_id": "c2",
+      "bitpass_entry": "Альфа-Логистика/VPN/WireGuard",
+      "notes": "WireGuard для склада, конфиг в Bitpass"
+    },
+    {
+      "id": "cn4",
+      "name": "VPN (IPSec) — Завод",
+      "type": "vpn",
+      "protocol": "IPSec Site-to-Site",
+      "gateway": "10.50.0.1",
+      "port": 500,
+      "client_id": "c3",
+      "bitpass_entry": "ТехноПром/VPN/IPSec",
+      "notes": "Site-to-Site туннель с офисом"
+    },
+    {
+      "id": "cn5",
+      "name": "SSH — Серверы завода",
+      "type": "ssh",
+      "protocol": "SSH",
+      "gateway": "mgmt.technoprom.local",
+      "port": 22,
+      "client_id": "c3",
+      "bitpass_entry": "ТехноПром/SSH/Jump Host",
+      "notes": "Через jump-host. Ключ в Bitpass"
+    },
+    {
+      "id": "cn6",
+      "name": "VPN (SSTP) — Транс",
+      "type": "vpn",
+      "protocol": "SSTP",
+      "gateway": "vpn.tp-trans.ru",
+      "port": 443,
+      "client_id": "c4",
+      "bitpass_entry": "ТехноПром-Транс/VPN/SSTP",
+      "notes": "Общий шлюз с заводом"
+    },
+    {
+      "id": "cn7",
+      "name": "VPN (OpenVPN) — МедиаПлюс",
+      "type": "vpn",
+      "protocol": "OpenVPN",
+      "gateway": "vpn.mediaplus.ru",
+      "port": 1194,
+      "client_id": "c5",
+      "bitpass_entry": "МедиаПлюс/VPN/OpenVPN",
+      "notes": "OpenVPN TCP, конфиг в Bitpass"
+    }
+  ],
+  "certificates": [
+    {
+      "id": "cert1",
+      "name": "*.alfa-retail.ru",
+      "type": "wildcard",
+      "issuer": "Let's Encrypt",
+      "domain_id": "d1",
+      "service_ids": ["s1", "s5", "s7"],
+      "expires_at": "2026-04-15T00:00:00Z",
+      "prtg_sensor_id": "4501",
+      "auto_renew": true,
+      "status": "valid"
+    },
+    {
+      "id": "cert2",
+      "name": "vpn.alfa-retail.ru",
+      "type": "single",
+      "issuer": "Let's Encrypt",
+      "domain_id": "d1",
+      "service_ids": [],
+      "expires_at": "2026-03-20T00:00:00Z",
+      "prtg_sensor_id": "4502",
+      "auto_renew": true,
+      "status": "valid"
+    },
+    {
+      "id": "cert3",
+      "name": "technoprom.ru",
+      "type": "single",
+      "issuer": "GlobalSign",
+      "domain_id": "d4",
+      "service_ids": ["s6", "s8"],
+      "expires_at": "2026-02-01T00:00:00Z",
+      "prtg_sensor_id": "4601",
+      "auto_renew": false,
+      "status": "expiring"
+    },
+    {
+      "id": "cert4",
+      "name": "mail.technoprom.ru",
+      "type": "single",
+      "issuer": "GlobalSign",
+      "domain_id": "d4",
+      "service_ids": ["s6"],
+      "expires_at": "2026-02-01T00:00:00Z",
+      "prtg_sensor_id": "4602",
+      "auto_renew": false,
+      "status": "expiring"
+    },
+    {
+      "id": "cert5",
+      "name": "*.mediaplus.ru",
+      "type": "wildcard",
+      "issuer": "Comodo",
+      "domain_id": "d7",
+      "service_ids": ["s5", "s7"],
+      "expires_at": "2026-09-10T00:00:00Z",
+      "prtg_sensor_id": "4701",
+      "auto_renew": false,
+      "status": "valid"
+    },
+    {
+      "id": "cert6",
+      "name": "mp-stream.ru",
+      "type": "single",
+      "issuer": "Let's Encrypt",
+      "domain_id": "d8",
+      "service_ids": ["s9"],
+      "expires_at": "2025-12-01T00:00:00Z",
+      "prtg_sensor_id": "4702",
+      "auto_renew": true,
+      "status": "expired"
+    },
+    {
+      "id": "cert7",
+      "name": "alfa-log.ru",
+      "type": "single",
+      "issuer": "Let's Encrypt",
+      "domain_id": "d3",
+      "service_ids": ["s4"],
+      "expires_at": "2026-06-30T00:00:00Z",
+      "prtg_sensor_id": "4503",
+      "auto_renew": true,
+      "status": "valid"
+    }
+  ]
+}
